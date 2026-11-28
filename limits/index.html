@@ -7,7 +7,9 @@
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="dark">
 <!-- The toy alone, for a frame on another page: lazysoft.pl shows it this way. The front page of the roadmap
-     stays the place to read. This file repeats its fonts and colours and adds nothing of its own. -->
+     stays the place to read. This file repeats its fonts and colours. One thing differs: the verdict under the
+     picture (who survived, the sentence, the note) is folded behind a button, because the page around the frame
+     has its own text. -->
 <style>
 @font-face{font-family:"Plex Sans";font-weight:300;font-display:swap;src:url("../assets/plex-sans-light.woff2") format("woff2")}
 @font-face{font-family:"Plex Sans";font-weight:400;font-display:swap;src:url("../assets/plex-sans-regular.woff2") format("woff2")}
@@ -17,6 +19,14 @@
 /* no background of its own: the page around the frame shows through */
 body{margin:0;color:var(--paper);font:400 1rem/1.5 "Plex Sans",system-ui,sans-serif}
 body>.limits{margin-top:0}
+/* one language at a time, as on the front page: the scene sets <html lang> */
+html[lang="uk"] [data-l="en"],html[lang="en"] [data-l="uk"]{display:none}
+/* the button that unfolds the verdict looks like the language button of the scene */
+.lim-more{display:block;margin:1rem auto 0;padding:.5rem 1rem;border:1.5px solid var(--mint);border-radius:999px;background:var(--ink);color:var(--mint);font:400 .7rem/1 "Plex Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.lim-more::before{content:"\25B8\00a0"}
+.lim-more[aria-expanded="true"]::before{content:"\25BE\00a0"}
+.lim-more:hover,.lim-more:focus-visible{background:var(--mint);color:var(--ink);outline:none}
+.lim-side.folded>:not(.lim-more){display:none}
 </style>
 <link rel="stylesheet" href="limits.css">
 </head>
@@ -28,6 +38,21 @@ body>.limits{margin-top:0}
 <script src="text.js"></script>
 <script src="scene.js"></script>
 <script>
+// The verdict folds under a button. Its words are the scene's own, in both languages.
+{
+  const side = document.querySelector('.lim-side');
+  if (side) {
+    const more = document.createElement('button');
+    more.type = 'button'; more.className = 'lim-more'; more.setAttribute('aria-expanded', 'false');
+    for (const l of ['en', 'uk']) {
+      const word = document.createElement('span');
+      word.dataset.l = l; word.lang = l; word.textContent = window.LimitsText[l].aria.who;
+      more.append(word);
+    }
+    side.prepend(more); side.classList.add('folded');
+    more.addEventListener('click', () => more.setAttribute('aria-expanded', String(!side.classList.toggle('folded'))));
+  }
+}
 // Inside a frame: tell the page around it how tall the toy is, so the frame fits without a scrollbar of its own.
 if (window.parent !== window) {
   const tell = () => window.parent.postMessage({ limitsHeight: Math.ceil(document.body.getBoundingClientRect().height) }, '*');
