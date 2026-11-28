@@ -9,8 +9,8 @@ The front page opens with a small interactive scene, "Limits first": drag the dr
 camera, the carrier and the hardware, and see which methods survive. The plain page with the two PDFs is the
 [classic version](https://chuprinadaria.github.io/wawtech-2026-roadmap/classic/).
 
-- [English, PDF](roadmap-en.pdf)
-- [Українською, PDF](roadmap-uk.pdf)
+- [English, PDF](https://lazysoft.pl/dl/roadmap-en.pdf)
+- [Українською, PDF](https://lazysoft.pl/dl/roadmap-uk.pdf)
 
 «Вся картина»: безкоштовна дорожня карта з Python-бекенду в комп'ютерний зір для оборонних технологій.
 Матеріал до воркшопу на WAWTech 2026. На головній сторінці інтерактивна сцена «Спершу межі»: тягни дрон і ціль
