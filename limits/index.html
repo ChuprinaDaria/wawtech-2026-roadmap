@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limits first</title>
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark">
+<!-- The toy alone, for a frame on another page: lazysoft.pl shows it this way. The front page of the roadmap
+     stays the place to read. This file repeats its fonts and colours and adds nothing of its own. -->
+<style>
+@font-face{font-family:"Plex Sans";font-weight:300;font-display:swap;src:url("../assets/plex-sans-light.woff2") format("woff2")}
+@font-face{font-family:"Plex Sans";font-weight:400;font-display:swap;src:url("../assets/plex-sans-regular.woff2") format("woff2")}
+@font-face{font-family:"Plex Mono";font-weight:400;font-display:swap;src:url("../assets/plex-mono-regular.woff2") format("woff2")}
+:root{--ink:#0d021b;--rule:#3a2a5c;--paper:#fdfdfb;--dim:#a39bbd;--mint:#02feb9;color-scheme:dark}
+*{box-sizing:border-box}
+/* no background of its own: the page around the frame shows through */
+body{margin:0;color:var(--paper);font:400 1rem/1.5 "Plex Sans",system-ui,sans-serif}
+body>.limits{margin-top:0}
+</style>
+<link rel="stylesheet" href="limits.css">
+</head>
+<body>
+<section class="limits" id="limits" aria-label="Limits first: drag the drone and the target, and see which approach survives">
+  <noscript><p class="lim-hint">This part needs JavaScript.</p></noscript>
+</section>
+<script src="model.js"></script>
+<script src="text.js"></script>
+<script src="scene.js"></script>
+<script>
+// Inside a frame: tell the page around it how tall the toy is, so the frame fits without a scrollbar of its own.
+if (window.parent !== window) {
+  const tell = () => window.parent.postMessage({ limitsHeight: Math.ceil(document.body.getBoundingClientRect().height) }, '*');
+  new ResizeObserver(tell).observe(document.body);
+}
+</script>
+</body>
+</html>
