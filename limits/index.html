@@ -34,6 +34,13 @@ html[lang="uk"] [data-l="en"],html[lang="en"] [data-l="uk"]{display:none}
 <section class="limits" id="limits" aria-label="Limits first: drag the drone and the target, and see which approach survives">
   <noscript><p class="lim-hint">This part needs JavaScript.</p></noscript>
 </section>
+<script>
+// The page around the frame may fix the language: limits/?lang=en or ?lang=uk. Without it the scene asks the browser.
+{
+  const want = new URLSearchParams(location.search).get('lang');
+  if (want) document.getElementById('limits').dataset.lang = want;
+}
+</script>
 <script src="model.js"></script>
 <script src="text.js"></script>
 <script src="scene.js"></script>
