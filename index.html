@@ -47,6 +47,19 @@ h1{margin-top:1.6rem;font-weight:300;font-size:clamp(2rem,10.4vw,3.6rem);line-he
 .pdf:hover .meta,.pdf:focus-visible .meta,.pdf:hover::after,.pdf:focus-visible::after{color:var(--ink)}
 .pdf:focus-visible{outline:2px solid var(--paper);outline-offset:4px}
 
+/* the talk itself, live: the picture is the slide with a camera in it, the whole box is the link */
+.live{position:relative;display:block;margin-top:3.6rem;border:2px solid var(--mint);color:var(--paper);text-decoration:none}
+.live .tag{left:-2px}
+.live img{display:block;width:100%;height:auto;border-bottom:2px solid var(--mint)}
+.live .txt{position:relative;display:block;padding:1rem 3.2rem 1rem 1rem}
+.live b{display:block;font-weight:400;font-size:1.55rem;line-height:1.15}
+.live .say{display:block;margin-top:.5rem;line-height:1.4}
+.live .meta{display:block;margin-top:.55rem;color:var(--dim)}
+.live .txt::after{content:"\2197";position:absolute;right:1rem;top:50%;transform:translateY(-50%);color:var(--mint);font-size:1.4rem;line-height:1}
+.live:hover .txt,.live:focus-visible .txt{background:var(--mint);color:var(--ink)}
+.live:hover .meta,.live:focus-visible .meta,.live:hover .txt::after,.live:focus-visible .txt::after{color:var(--ink)}
+.live:focus-visible{outline:2px solid var(--paper);outline-offset:4px}
+
 .line{margin-top:2.8rem;max-width:30rem;color:var(--dim)}
 .inside{margin-top:1.4rem;border-top:1px solid var(--rule)}
 .inside div{display:grid;grid-template-columns:3.1rem 1fr;column-gap:.6rem;padding:.85rem 0;border-bottom:1px solid var(--rule)}
@@ -88,6 +101,17 @@ footer a:hover,footer a:focus-visible{color:var(--mint)}
       <span class="mono meta"><span data-l="en">PDF · 32 pages · 2.2 MB</span><span data-l="uk" lang="uk">PDF · 32 сторінки · 2,2 МБ</span></span>
     </a>
   </nav>
+
+  <a class="live" href="https://wawtech.lazysoft.pl/">
+    <span class="mono tag"><span data-l="en">Live demo</span><span data-l="uk" lang="uk">Живе демо</span></span>
+    <img src="assets/wawtech-live.webp" width="1280" height="720" loading="lazy" alt="A slide of the talk with a live camera in it: a face with its landmarks, classified as woman 0.99, next to a tank classified as T-90 0.88">
+    <span class="txt">
+      <b><span data-l="en">Go through the talk again</span><span data-l="uk" lang="uk">Пройти доповідь ще раз</span></b>
+      <span class="say" data-l="en">With your own camera this time: every stage, from the users to a class with a confidence, and real models on your picture. Nothing is stored.</span>
+      <span class="say" data-l="uk" lang="uk">Цього разу з власною камерою: усі етапи, від користувачів до класу з упевненістю, і справжні моделі на твоєму кадрі. Нічого не зберігається.</span>
+      <span class="mono meta"><span data-l="en">wawtech.lazysoft.pl · phone or laptop</span><span data-l="uk" lang="uk">wawtech.lazysoft.pl · телефон або ноутбук</span></span>
+    </span>
+  </a>
 
   <p class="line" data-l="en">A model sees a blob of pixels. An engineer has to see everything that made it, and everything that happens next.</p>
   <p class="line" data-l="uk" lang="uk">Модель бачить пляму пікселів. Інженер має бачити все, що цю пляму створило, і все, що буде далі.</p>
